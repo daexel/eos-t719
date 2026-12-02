@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Lokales Manifest für /e/OS-T (Android 13) auf dem Galaxy Tab S2 8.0 LTE (SM-T719, gts28velte).
+  Alle gerätespezifischen Repos kommen aus deinen Forks unter github.com/daexel, Branch "t719".
+  hardware/samsung kommt direkt von LineageOS (lineage-20), weil das /e/OS-Manifest es nicht enthält.
+-->
+<manifest>
+  <remote name="daexel" fetch="https://github.com/daexel" />
+  <remote name="lineageos-gh" fetch="https://github.com/LineageOS" />
+
+  <!-- Gerätebaum T719 (Fork von Ronnz98, Basis lineage-20.0) -->
+  <project name="android_device_samsung_gts28velte"
+           path="device/samsung/gts28velte"
+           remote="daexel" revision="t719" />
+
+  <!-- Gemeinsamer Baum der Tab-S2-MSM8976-Familie (Fork von Ronnz98, Basis lineage-20 + Kamera-Fix) -->
+  <project name="android_device_samsung_msm8976-common"
+           path="device/samsung/msm8976-common"
+           remote="daexel" revision="t719" />
+
+  <!-- Kernel (Fork von Ronnz98, Basis lineage-16.0) -->
+  <project name="android_kernel_samsung_msm8976"
+           path="kernel/samsung/msm8976"
+           remote="daexel" revision="t719" />
+
+  <!-- Samsung-Treiber/Blobs (Fork von retiredtab, Basis lineage-20 + gepatchte Kamera-Bibliothek) -->
+  <project name="proprietary_vendor_samsung_msm8976"
+           path="vendor/samsung"
+           remote="daexel" revision="t719" />
+
+  <!-- Samsung-Hardware-Code von LineageOS -->
+  <project name="android_hardware_samsung"
+           path="hardware/samsung"
+           remote="lineageos-gh" revision="lineage-20" />
+</manifest>
