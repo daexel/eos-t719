@@ -56,4 +56,10 @@ exec docker run --rm \
   -e "GIT_CONFIG_COUNT=1" -e "GIT_CONFIG_KEY_0=safe.directory" -e "GIT_CONFIG_VALUE_0=*" \
   -e "CLEAN_AFTER_BUILD=false" \
   -e "USER_NAME=daexel" \
-  "$IMAGE"
+  --entrypoint /bin/bash \
+  "$IMAGE" \
+  -c 'git config --global --add safe.directory "*" && exec /root/init.sh'
+# safe.directory: Der Container arbeitet als root, die Quellen gehören dem aufrufenden Nutzer.
+# Die Umgebungsvariablen oben reichen nicht, weil der Android-Build Hilfsprogramme mit
+# bereinigter Umgebung startet (z. B. "repo manifest" für build-manifest.xml); HOME und damit
+# /root/.gitconfig bleiben dabei erhalten.
