@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LineageOS 19.1+ (und damit /e/OS-T) unterstützt msm8952/msm8976 nicht mehr.
+  Diese Teile kommen deshalb aus den letzten LineageOS-Zweigen mit msm8952-Unterstützung (18.1).
+  Der Remote "lineageos-gh" ist in t719.xml definiert.
+-->
+<manifest>
+  <remote name="github-legacy" fetch="https://github.com" />
+
+  <!-- SELinux-Regeln für alte Qualcomm-Plattformen (BoardConfigCommon.mk: include device/qcom/sepolicy-legacy/sepolicy.mk) -->
+  <!-- LineageOS 18.1-legacy, für Android 12/13 angepasst (u. a. BOARD_PLAT_*_SEPOLICY_DIR ersetzt), mit msm8952/msm8976 -->
+  <project name="Galaxy-J5-Unofficial-LineageOS-Sources/device_qcom_sepolicy-legacy"
+           path="device/qcom/sepolicy-legacy"
+           remote="github-legacy" revision="lineage-20.0" />
+
+  <!-- Qualcomm-HALs für msm8952 -->
+  <project name="android_hardware_qcom_audio"
+           path="hardware/qcom-caf/msm8952/audio"
+           remote="lineageos-gh" revision="lineage-18.1-caf-msm8952" />
+  <project name="android_hardware_qcom_display"
+           path="hardware/qcom-caf/msm8952/display"
+           remote="lineageos-gh" revision="lineage-18.1-caf-msm8952" />
+  <project name="android_hardware_qcom_media"
+           path="hardware/qcom-caf/msm8952/media"
+           remote="lineageos-gh" revision="lineage-18.1-caf-msm8952" />
+</manifest>
