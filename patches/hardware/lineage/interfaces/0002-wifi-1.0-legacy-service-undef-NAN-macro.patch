@@ -1,0 +1,17 @@
+diff --git a/wifi/1.0-legacy/service.cpp b/wifi/1.0-legacy/service.cpp
+index 3f7f609..73b865d 100644
+--- a/wifi/1.0-legacy/service.cpp
++++ b/wifi/1.0-legacy/service.cpp
+@@ -20,6 +20,12 @@
+ #include <utils/Looper.h>
+ #include <utils/StrongPointer.h>
+ 
++// math.h (pulled in by the headers above) defines NAN as a macro, which breaks
++// the enumerator IfaceType::NAN in the generated wifi@1.0 types.h.
++#ifdef NAN
++#undef NAN
++#endif
++
+ #include "wifi.h"
+ #include "wifi_feature_flags.h"
+ #include "wifi_legacy_hal.h"
