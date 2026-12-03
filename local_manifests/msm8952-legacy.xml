@@ -23,4 +23,9 @@
   <project name="android_hardware_qcom_media"
            path="hardware/qcom-caf/msm8952/media"
            remote="lineageos-gh" revision="lineage-18.1-caf-msm8952" />
+
+  <!-- TimeKeep (msm8976.mk: PRODUCT_PACKAGES timekeep/TimeKeep), fehlt im /e/OS-Manifest -->
+  <project name="android_hardware_sony_timekeep"
+           path="hardware/sony/timekeep"
+           remote="lineageos-gh" revision="lineage-20" />
 </manifest>

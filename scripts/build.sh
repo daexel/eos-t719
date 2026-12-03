@@ -22,6 +22,14 @@ if [ "$free_gb" -lt 250 ]; then
   exit 1
 fi
 
+# Lokale Ergänzungen (overlay/) in den Quellbaum kopieren, z. B. vendor/t719-local/libbfqio.
+# repo sync lässt diese Ordner in Ruhe, weil sie zu keinem Projekt gehören.
+SRC_SUBDIR="$(echo "${BRANCH_NAME##*-}" | tr '[:lower:]' '[:upper:]')"   # v4.5-t -> T
+if [ -d "$REPO_DIR/overlay" ]; then
+  mkdir -p "$WORK_DIR/src/$SRC_SUBDIR"
+  cp -a "$REPO_DIR/overlay/." "$WORK_DIR/src/$SRC_SUBDIR/"
+fi
+
 docker pull "$IMAGE"
 
 exec docker run --rm \
