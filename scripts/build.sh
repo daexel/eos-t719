@@ -46,6 +46,7 @@ exec docker run --rm \
   -e "INCLUDE_PROPRIETARY=false" \
   -e "RELEASE_TYPE=UNOFFICIAL" \
   -e "CCACHE_SIZE=50G" \
+  -e "GIT_CONFIG_COUNT=1" -e "GIT_CONFIG_KEY_0=safe.directory" -e "GIT_CONFIG_VALUE_0=*" \
   -e "CLEAN_AFTER_BUILD=false" \
   -e "USER_NAME=daexel" \
   "$IMAGE"
