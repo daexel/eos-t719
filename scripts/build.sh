@@ -46,6 +46,8 @@ exec docker run --rm \
   -v "$WORK_DIR/logs:/srv/logs" \
   -v "$WORK_DIR/ccache:/srv/ccache" \
   -v "$REPO_DIR/local_manifests:/srv/local_manifests:ro" \
+  -v "$REPO_DIR/userscripts:/srv/userscripts:ro" \
+  -v "$REPO_DIR/patches:/srv/patches:ro" \
   -e "BRANCH_NAME=$BRANCH_NAME" \
   -e "DEVICE=gts28velte" \
   -e "DEVICE_LIST=gts28velte" \

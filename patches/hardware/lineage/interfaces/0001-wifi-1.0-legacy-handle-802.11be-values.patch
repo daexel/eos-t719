@@ -1,0 +1,34 @@
+diff --git a/wifi/1.0-legacy/hidl_struct_util.cpp b/wifi/1.0-legacy/hidl_struct_util.cpp
+index ad2fdb2..472d565 100644
+--- a/wifi/1.0-legacy/hidl_struct_util.cpp
++++ b/wifi/1.0-legacy/hidl_struct_util.cpp
+@@ -2295,6 +2295,9 @@ WifiChannelWidthInMhz convertLegacyWifiChannelWidthToHidl(
+             return WifiChannelWidthInMhz::WIDTH_10;
+         case legacy_hal::WIFI_CHAN_WIDTH_INVALID:
+             return WifiChannelWidthInMhz::WIDTH_INVALID;
++        // 802.11be (Android 13 wifi_hal.h); not representable in HIDL 1.0
++        case legacy_hal::WIFI_CHAN_WIDTH_320:
++            return WifiChannelWidthInMhz::WIDTH_INVALID;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
+ }
+@@ -2323,6 +2326,9 @@ RttPreamble convertLegacyRttPreambleToHidl(legacy_hal::wifi_rtt_preamble type) {
+             return RttPreamble::VHT;
+         case legacy_hal::WIFI_RTT_PREAMBLE_HE:
+             return RttPreamble::HE;
++        // 802.11be (Android 13 wifi_hal.h); closest HIDL 1.0 value
++        case legacy_hal::WIFI_RTT_PREAMBLE_EHT:
++            return RttPreamble::HE;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
+ }
+@@ -2359,6 +2365,9 @@ RttBw convertLegacyRttBwToHidl(legacy_hal::wifi_rtt_bw type) {
+             return RttBw::BW_80MHZ;
+         case legacy_hal::WIFI_RTT_BW_160:
+             return RttBw::BW_160MHZ;
++        // 802.11be (Android 13 wifi_hal.h); closest HIDL 1.0 value
++        case legacy_hal::WIFI_RTT_BW_320:
++            return RttBw::BW_160MHZ;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
+ }
