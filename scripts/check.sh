@@ -22,7 +22,7 @@ mkdir -p "$WORK_DIR/logs"
 # Läuft im Container als root; danach gehört out/ wieder dem aufrufenden Nutzer.
 INNER='cd "/srv/src/$SRC_SUBDIR" &&
   source build/envsetup.sh >/dev/null &&
-  lunch lineage_gts28velte-user >/dev/null &&
+  lunch lineage_gts28velte-userdebug >/dev/null &&
   m nothing
   rc=$?
   chown -R "$OWNER" out 2>/dev/null

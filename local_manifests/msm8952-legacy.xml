@@ -28,4 +28,9 @@
   <project name="android_hardware_sony_timekeep"
            path="hardware/sony/timekeep"
            remote="lineageos-gh" revision="lineage-20" />
+
+  <!-- dtbToolLineage für dt.img (BOARD_KERNEL_SEPARATED_DT), nur bis lineage-18.1 vorhanden -->
+  <project name="android_system_tools_dtbtool"
+           path="system/tools/dtbtool"
+           remote="lineageos-gh" revision="lineage-18.1" />
 </manifest>

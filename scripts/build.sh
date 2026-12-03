@@ -29,6 +29,13 @@ if [ -d "$REPO_DIR/overlay" ]; then
   mkdir -p "$WORK_DIR/src/$SRC_SUBDIR"
   cp -a "$REPO_DIR/overlay/." "$WORK_DIR/src/$SRC_SUBDIR/"
 fi
+# adb-Schlüssel des Entwicklungsrechners (nicht in Git, siehe overlay/vendor/extra/product.mk)
+if [ -f "$REPO_DIR/local/adbkey.pub" ]; then
+  mkdir -p "$WORK_DIR/src/$SRC_SUBDIR/vendor/extra"
+  cp "$REPO_DIR/local/adbkey.pub" "$WORK_DIR/src/$SRC_SUBDIR/vendor/extra/adbkey.pub"
+else
+  rm -f "$WORK_DIR/src/$SRC_SUBDIR/vendor/extra/adbkey.pub"
+fi
 
 docker pull "$IMAGE"
 

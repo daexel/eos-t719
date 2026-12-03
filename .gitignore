@@ -5,3 +5,4 @@
 /logs/
 # Lokale Arbeitskopien der Forks (eigene Git-Repos)
 /dev/
+local/
